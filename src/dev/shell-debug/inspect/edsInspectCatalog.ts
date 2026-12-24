@@ -663,10 +663,24 @@ export const EDS_INSPECT_CATALOG: EdsInspectCatalogEntry[] = [
     props: [],
   },
   {
+    displayName: 'ModuleMenu (UDun)',
+    priority: 60,
+    vueNames: ['UdunModuleMenu', 'EgUdunModuleMenu'],
+    domClass: 'eds-module-menu--udun',
+    props: [],
+  },
+  {
     displayName: 'NavBar',
     priority: 65,
     vueNames: ['NavBar', 'EgNavBar'],
     domClass: 'eds-nav-bar',
+    props: [],
+  },
+  {
+    displayName: 'NavBar (UDun)',
+    priority: 65,
+    vueNames: ['UDunNavBar', 'EgUDunNavBar'],
+    domClass: 'eds-nav-bar--udun',
     props: [],
   },
   {
