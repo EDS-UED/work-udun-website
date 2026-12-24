@@ -30,11 +30,12 @@ if (!manifest.sha) {
 }
 
 const bundleJs = readFileSync(`dist/assets/${manifest.bundle}`, 'utf8');
-if (!bundleJs.includes('list-field-operation-type')) {
-  errors.push('production bundle missing list-field-operation-type (业务类型列组件)');
+/** Tasks 等列表已迁 EgDataGrid（原 EgDataList list-field 列可被 tree-shake）。 */
+if (!bundleJs.includes('eds-data-grid')) {
+  errors.push('production bundle missing eds-data-grid');
 }
-if (!bundleJs.includes('SentRequestOperationTypeListCell')) {
-  errors.push('production bundle missing SentRequestOperationTypeListCell');
+if (!bundleJs.includes('operationType')) {
+  errors.push('production bundle missing Tasks EgDataGrid operationType column');
 }
 
 /** Pages 与本地 dev 排版 parity：pin 须含 EDS Text Style + mono 字体（见 eds-desktop 88b7b9a+）。 */
