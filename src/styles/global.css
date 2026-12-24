@@ -1,84 +1,17 @@
-@import './fonts.css';
-@import '@eds/website-components/style.css';
-@import './eds-ds-compat.css';
+body.shell-debug-preview-resizing,
+body.shell-debug-preview-resizing * {
+  cursor: inherit;
+  user-select: none;
+}
 
 :root {
-  --site-header-brand-logo-height: var(--control-icon-xs);
-  --site-max-width: 1400px;
-  --site-h2-size: clamp(36px, 4.44vw, var(--typography-headline-large-size));
-  --reveal-initial-offset: var(--spacing-3);
-  --reveal-offset: var(--spacing-7);
-  --site-hover-duration: 500ms;
-  --site-transform-duration: 220ms;
-  --site-button-hover-duration: 350ms;
-  --site-hover-easing: cubic-bezier(0.4, 0, 0.2, 1);
-  --site-dropdown-shadow: 0 var(--spacing-2) var(--spacing-6) color-mix(in srgb, #000 8%, transparent);
-  --site-header-liquid-blur: 3px; /* 模糊 */
-  --site-header-liquid-contrast: 1.2; /* 对比度 */
-  --site-header-liquid-brightness: 1.05; /* 亮度 */
-  --site-header-liquid-saturate: 1.1; /* 饱和度 */
-  --site-header-liquid-surface: color-mix(in display-p3, var(--eds-face) 88%, transparent); /* 背景色 */
-  --site-header-liquid-shader-edge-start: 0.8; /* 边缘开始 */
-  --site-header-liquid-shader-edge-end: 0.01; /* 边缘结束 */
-  --site-header-liquid-shader-edge-offset: 0.15; /* 边缘偏移 */
-  --site-header-liquid-shader-rect-inset-x: 0.2; /* 矩形内边距 */
-  --site-header-liquid-shader-rect-inset-y: 0.15; /* 矩形内边距 */    
-  --site-header-liquid-shader-corner-radius: 1; /* 圆角 */
-  --site-header-liquid-shader-interior-refraction: 6; /* 中间区域折射强度（px） */
-  --site-header-liquid-shader-interior-frequency-x: 1.2; /* 横向折射波形频率 */
-  --site-header-liquid-shader-interior-frequency-y: 0.8; /* 纵向折射波形频率 */
-  --site-header-liquid-refraction-scale: 0.5; /* 折射比例 */
-  --site-product-menu-liquid-blur: 8px; /* 产品菜单模糊 */
-  
-  --site-product-menu-liquid-contrast: var(--site-header-liquid-contrast);
-  --site-product-menu-liquid-brightness: var(--site-header-liquid-brightness);
-  --site-product-menu-liquid-saturate: var(--site-header-liquid-saturate);
-  --site-product-menu-liquid-surface: var(--site-header-liquid-surface);
-  --site-product-menu-liquid-shader-edge-start: var(--site-header-liquid-shader-edge-start);
-  --site-product-menu-liquid-shader-edge-end: var(--site-header-liquid-shader-edge-end);
-  --site-product-menu-liquid-shader-edge-offset: var(--site-header-liquid-shader-edge-offset);
-  --site-product-menu-liquid-shader-rect-inset-x: var(--site-header-liquid-shader-rect-inset-x);
-  --site-product-menu-liquid-shader-rect-inset-y: var(--site-header-liquid-shader-rect-inset-y);
-  --site-product-menu-liquid-shader-corner-radius: var(--site-header-liquid-shader-corner-radius);
-  --site-product-menu-liquid-shader-interior-refraction: var(--site-header-liquid-shader-interior-refraction);
-  --site-product-menu-liquid-shader-interior-frequency-x: var(--site-header-liquid-shader-interior-frequency-x);
-  --site-product-menu-liquid-shader-interior-frequency-y: var(--site-header-liquid-shader-interior-frequency-y);
-  --site-product-menu-liquid-refraction-scale: var(--site-header-liquid-refraction-scale);
-
-  /* GlobeVisual — 改色后 dev 模式约 200ms 内刷新 canvas */
-  --site-globe-brand-deep: #0066ff; /* 弧线节点圆点 */
-  --site-globe-brand-primary: #0066ff; /* 弧线 / 经纬线 / 流动粒子 */
-  --site-globe-producer: #a3d0f4; /* 生产国陆地：薄荷绿，与浅蓝色系协调 */
-  --site-globe-brand-mid: #a3d0f4; /* 枢纽国陆地：中蓝 */
-  --site-globe-brand-light: #cee9ff; /* 消费国陆地 / 节点描边：浅天蓝 */
-  --site-globe-brand-pale: #e9f7ff; /* 默认陆地：冷白蓝 */
-  --site-globe-brand-stroke: #c9daeb; /* 陆地描边：灰蓝 */
-  --site-globe-graticule-opacity: 0.1; /* 经纬线透明度 */
-  --site-globe-land-stroke-opacity: 0.8; /* 陆地描边透明度 */
-  --site-globe-arc-opacity: 0.25; /* 弧线透明度 */
-  --site-globe-node-fill-opacity: 0.95; /* 节点圆点透明度 */
-  --site-globe-bullet-radius: 2.5; /* 流动粒子半径 */
-}
-
-:root:lang(zh-CN),
-:root:lang(zh-TW),
-:root:lang(zh-HK) {
-  --site-h2-size: clamp(32px, 3.89vw, var(--typography-headline-medium-size));
-}
-
-:root,
-[data-theme='light'] {
-  --eds-brand: #0066ff;
-  --eds-brand: color(display-p3 0 0.4 1);
-  --content-background: #ffffff;
-  --nav-background: #f1f1ed;
-}
-
-[data-theme='dark'] {
-  --eds-brand: #287dff;
-  --eds-brand: color(display-p3 0.1569 0.4902 1);
-  --content-background: #1b1c1f;
-  --nav-background: #1d1e21;
+  /* 客户端窗口尺寸（业务约定，非 EDS token） */
+  --app-preview-width: 1280px;
+  --app-preview-height: 800px;
+  --app-preview-min-width: 960px;
+  --app-preview-min-height: 720px;
+  --app-preview-max-width: 1280px;
+  --app-preview-max-height: 800px;
 }
 
 *,
@@ -88,246 +21,629 @@
 }
 
 html,
-body,
-#app {
+body {
+  margin: 0;
   min-height: 100%;
-  background: var(--box-page);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-html[data-invite-page='true'] {
-  height: 100%;
-  max-height: 100%;
-  color-scheme: light;
-}
-
-html[data-invite-page='true'] body {
-  height: 100%;
-  max-height: 100%;
-  overscroll-behavior: none;
-  background: var(--nav-background);
-  /* body must not clip: email menu Teleport → body (box-shadow) */
-  overflow: visible;
-}
-
-html[data-invite-page='true'] #__nuxt {
-  height: 100%;
-  max-height: 100%;
-  overflow: hidden;
-  overscroll-behavior: none;
-  background: var(--nav-background);
-}
-
-html {
-  scroll-behavior: smooth;
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 body {
-  margin: 0;
-  font-family: var(--font-family-text);
-  font-size: var(--typography-body-small-size);
-  line-height: var(--typography-body-small-line-height);
-  font-synthesis: none;
+  position: relative;
   color: var(--text-base-primary);
+  background-color: var(--udun-shell-bg);
+  background-image: var(--udun-shell-orbs);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  box-shadow: var(--udun-shell-edge-halo);
 }
 
-button {
-  font: inherit;
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--udun-shell-grid);
+  background-size: var(--udun-shell-grid-size) var(--udun-shell-grid-size);
+  background-repeat: repeat;
+  background-attachment: fixed;
+  mask-image: var(--udun-shell-grid-fade);
+  -webkit-mask-image: var(--udun-shell-grid-fade);
 }
 
-h1,
-h2,
-h3 {
-  letter-spacing: -0.015em;
+#app {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
 }
 
-h2 {
-  font-size: var(--site-h2-size);
+/**
+ * EDS spec/typography/global.json — geometricPrecision + 灰度抗锯齿。
+ * @eds/desktop-tokens 已挂在 body / input / textarea / button；业务 subtree 在 .desktopTokens 下再显式铺开，
+ * 避免 WebKit 对部分 typography 叶子不体现继承（与 EgInput 内联 text-rendering 同类）。
+ */
+.desktopTokens,
+.desktopTokens * {
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
+/* ── 容器层：EgTooltipPanel → effect-container-box ── */
+#app > .app-preview {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: stretch;
+  align-self: center;
+  user-select: none;
+  -webkit-user-select: none;
+  width: clamp(
+    var(--app-preview-min-width),
+    var(--app-preview-width),
+    100vw
+  );
+  height: clamp(
+    var(--app-preview-min-height),
+    var(--app-preview-height),
+    100vh
+  );
+  max-width: var(--app-preview-width);
+  max-height: var(--app-preview-height);
 }
 
-:where(
-  a,
-  button,
-  input:not([class*='_input_']):not([class*='__input']),
-  select,
-  textarea:not([class*='_input_']):not([class*='__input']),
-  summary,
-  [role='button'],
-  [role='link'],
-  [role='tab']
-) {
-  transition:
-    background-color var(--site-hover-duration) var(--site-hover-easing),
-    background var(--site-hover-duration) var(--site-hover-easing),
-    color var(--site-hover-duration) var(--site-hover-easing),
-    border-color var(--site-hover-duration) var(--site-hover-easing),
-    outline-color var(--site-hover-duration) var(--site-hover-easing),
-    box-shadow var(--site-hover-duration) var(--site-hover-easing),
-    opacity var(--site-hover-duration) var(--site-hover-easing);
+/* 输入态仍允许框内选区；业务页禁止 user-select: text 绕过 */
+.app-preview :is(input, textarea, [contenteditable='true']) {
+  user-select: text;
+  -webkit-user-select: text;
 }
 
-/* EgInput：与 showcase 一致，内层仅字色过渡，避免与 .field 的 background/box-shadow 动效冲突 */
-:where(input[class*='_input_'], textarea[class*='_input_'], input[class*='__input'], textarea[class*='__input']) {
-  -webkit-tap-highlight-color: transparent;
-  transition: color var(--eds-motion-control-duration, var(--site-hover-duration))
-    var(--eds-motion-ease-in-out, var(--site-hover-easing));
+.app-popup-overlay-root > .detail-aml-toast-host {
+  position: absolute;
+  top: var(--spacing-6);
+  left: 50%;
+  z-index: 25;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
-:where(a, button):hover:not(
-    [class*='download'],
-    [class*='primaryAction'],
-    [class*='homePrimaryAction'],
-    [class*='navLink'],
-    [class*='dropdownOption'],
-    [class*='productCard'],
-    [class*='iconButton'],
-    [class*='localeOption'],
-    [class*='menuButton'],
-    [class*='showcaseCard'],
-    [class*='showcaseCardsNav'],
-    [class*='brand'],
-    [class*='textLink'],
-    [class*='_clearButton_'],
-    [class*='_maxButton_']
+.app-popup-overlay-root > .establishTrustlinePermissionToastHost {
+  position: absolute;
+  top: var(--spacing-6);
+  left: 50%;
+  z-index: 1100;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* 顶栏 Toast：仅定位；进出场走 EDS `.is-active .motion-flotation`（负 Y 自上而下）。勿用 +translateY 覆盖。 */
+.app-preview > .autoRuleScopeToastHost {
+  position: absolute;
+  top: var(--spacing-6);
+  left: 50%;
+  z-index: 1100;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/*
+ * EgFlotation / AnchoredTooltip 默认 teleport 到 body，不在 .app-preview 内。
+ * 与 shell 一致：浮层文本不可选、不可复制（§1.1 禁止复制）。
+ */
+body > [id^='eds-tooltip-v-'],
+.eds-flotation-menu {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/**
+ * Overflow 正文 Tooltip · panel inset（EDS interactionHoverTooltip 默认 padding:0）。
+ * 对齐 TextOverflowTooltip `.panel :global(.eds-tooltip-panel)`（spacing-1 × spacing-2 + body-medium）。
+ * tokenScopeClass（eds-overflow-text-tooltip / overflowTooltip / headerOverflowTooltip）在 AnchoredTooltip
+ * **浮层宿主** `#eds-tooltip-v-*` 上，不是其后代——勿写成 `.eds-tooltip-v-* .eds-overflow-text-tooltip …`。
+ */
+body [id^='eds-tooltip-v-'].eds-overflow-text-tooltip .eds-tooltip-panel,
+body [id^='eds-tooltip-v-'][class*='overflowTooltip'] .eds-tooltip-panel,
+body [id^='eds-tooltip-v-'][class*='headerOverflowTooltip'] .eds-tooltip-panel,
+/* 钱包 · 发送页：地址 hover 全文浮层；离场/未 active 时穿透，避免挡下层 EgFlotation / 表单。 */
+body > [id^='eds-tooltip-v-'].wallet-send-sender-address-hover-tooltip {
+  z-index: 1102;
+}
+
+body > [id^='eds-tooltip-v-'].wallet-send-recipient-address-hover-tooltip {
+  z-index: 1101;
+}
+
+body
+  > [id^='eds-tooltip-v-']:is(
+    .wallet-send-sender-address-hover-tooltip,
+    .wallet-send-recipient-address-hover-tooltip
+  ):not(:has(.glassMicroFloatHostActive)) {
+  pointer-events: none;
+}
+
+body [id^='eds-tooltip-v-'] .eds-overflow-text-tooltip .eds-tooltip-panel {
+  box-sizing: border-box;
+  padding: var(--spacing-1) var(--spacing-2);
+  font-family: var(--eds-family-sans);
+  font-size: var(--eds-body-medium-size);
+  font-weight: var(--eds-body-medium-weight);
+  line-height: var(--eds-body-medium-line-height);
+  color: var(--text-base-primary);
+  white-space: normal;
+  word-break: break-word;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 仅根容器 EgTooltipPanel 的面板；勿用后代选择器，否则会覆盖 BatchBar 等嵌套 flotation 面板 */
+.app-preview > .eds-tooltip-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1 1 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  border-radius: inherit;
+  background: transparent;
+  overflow: clip;
+}
+
+.app-preview > .eds-tooltip-panel > * {
+  flex: 1 1 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+}
+
+/* EgPopup shell host — 与 EgContainer 同级，absolute 铺满预览框，不参与 flex 分配 */
+.app-preview > .eds-tooltip-panel > .app-popup-overlay-root {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  flex: none;
+  width: auto;
+  height: auto;
+  max-height: none;
+  border-radius: inherit;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.app-preview > .eds-tooltip-panel > .app-popup-overlay-root > .app-popup-overlay-host {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  flex: none;
+  width: auto;
+  height: auto;
+  max-height: none;
+  border-radius: inherit;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.app-popup-overlay-host > * {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.app-popup-overlay-root .eds-popup,
+.app-popup-overlay-host .eds-popup {
+  pointer-events: auto;
+  border-radius: inherit;
+  overflow: clip;
+}
+
+/*
+ * 客户端预览框内全局浮标：默认 z-index 由 FloatHost.module 控制（1101，高于 click Popover 1100）；
+ * EgPopup 打开时 FloatHost 挂 underPopup 降至 15，低于 shell（z-index: 20）。
+ */
+.app-preview > .eds-tooltip-panel > [data-app-client-float-host] {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* 仅浮标触发区可点；禁止对 overlay 子层 blanket 设 pointer-events: auto（会盖住整页列表）。 */
+.app-preview > .eds-tooltip-panel > [data-app-client-float-host] [data-float-interactive] {
+  pointer-events: auto;
+}
+
+/* @deprecated 选择器：浮标在 .eds-tooltip-panel 内，非 .app-preview 直接子节点 */
+.app-preview > [data-app-client-float-host] {
+  pointer-events: none;
+}
+
+.app-preview > [data-app-client-float-host] [data-float-interactive] {
+  pointer-events: auto;
+}
+
+/*
+ * EgPopup 打开时 EgDataList BatchBar 降至 shell 之下（operationBar 默认 z-index: 30；
+ * app-popup-overlay 为 20）。仅调层级，不改 selectMode 交互。
+ */
+.app-preview:has(.app-popup-overlay-host .eds-popup) .eds-data-list [class*='operationBar'] {
+  z-index: 15;
+}
+
+/*
+ * EgPopup 遮罩 opacity 入场时，列表顶 ToolBar / 底 Paginer 的 frosted backdrop-filter
+ * 与半透明 scrim 叠层会合成闪块；弹窗打开期间切实底，关闭后恢复 frostedPageChrome.css。
+ */
+.app-preview:has(.app-popup-overlay-host .eds-popup)
+  .app-shell-container
+  .eds-layout.eds-layout-chrome-overlay
+  :is(.eds-tool-bar, .eds-paginer)
+  .eds-frosted-page-chrome {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--box-page);
+}
+
+#app > .app-preview {
+  overflow: clip;
+}
+
+/*
+ * App 全局隐藏滚动条（保留滚轮 / 触控板滚动）。
+ * 对齐 EDS eds-scroll-area-hidden-scrollbar。
+ */
+.app-preview,
+.app-preview *,
+body > [id^='eds-tooltip-v-'],
+body .eds-flotation-menu,
+body .eds-popover.desktopTokens {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.app-preview *::-webkit-scrollbar,
+body > [id^='eds-tooltip-v-']::-webkit-scrollbar,
+body .eds-flotation-menu::-webkit-scrollbar,
+body .eds-popover.desktopTokens::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* 锚定 Popover 叠在 EgDetailPopup 之上；玻璃材质走 EDS 默认，勿覆盖 backdrop-filter / 底色。 */
+.app-preview > [id^='eds-tooltip-v-']:has(.eds-popover.desktopTokens),
+body > [id^='eds-tooltip-v-']:has(.eds-popover.desktopTokens) {
+  z-index: 1115;
+}
+
+/*
+ * Shell Debug 壳层 Popover（teleport body + desktopTokens）须高于 .shellDebugRoot(10000)。
+ * 仅用 :has(.shell-debug-*) 盖不住上条（:has 内 .eds-popover.desktopTokens 特异性更高），
+ * 故用「popover 内标记类」组合选择器。
+ */
+body > [id^='eds-tooltip-v-']:has(.eds-popover.desktopTokens .shell-debug-popover-content),
+body > [id^='eds-tooltip-v-']:has(.eds-popover.desktopTokens .shell-debug-model-popover-content),
+body > [id^='eds-tooltip-v-']:has(.eds-popover.desktopTokens .shell-debug-wnd-popover-content),
+body > [id^='eds-tooltip-v-']:has(.eds-popover.desktopTokens .shell-debug-dev-inspect-popover),
+body > [id^='eds-tooltip-v-']:has(.eds-popover.desktopTokens .shell-debug-dev-inspect-hint) {
+  z-index: 10050;
+}
+
+/* Dev Inspect 参数面板（Teleport 独立宿主，非 eds-tooltip-v-*） */
+body > [data-dev-inspect-teleport-host] {
+  z-index: 10050;
+  pointer-events: auto;
+}
+
+/*
+ * List Field 行内图标 — 对齐 Showcase listFieldScene.cryptoInlineIcon*。
+ * 单行：icon-xl（24px）；双行主行：icon-lg（20px）。人物头像 EgAvatar size="sm"（--avatar-sm 20px）。
+ */
+.app-preview :is(.list-field-general-structure, .list-field-amount)
+  :is(
+    [class*='cryptoInlineIconXl'],
+    [class*='amountCryptoIconXl'],
+    [class*='appIconXl']
   ) {
-  box-shadow: inset 0 0 0 999px var(--event-hover);
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-xl);
+  height: var(--icon-xl);
 }
 
-/* 按钮：有背景色的填充 CTA，共用 Download 交互。尺寸由 padding 控制，字号各组件自定。 */
-a[class*='download'],
-button[class*='primaryAction']:not([class*='homePrimaryAction']) {
-  transition:
-    background-color var(--site-button-hover-duration) ease-in-out,
-    color var(--site-button-hover-duration) ease-in-out,
-    border-color var(--site-button-hover-duration) ease-in-out,
-    box-shadow var(--site-button-hover-duration) ease-in-out;
+.app-preview :is(.list-field-general-structure, .list-field-amount)
+  :is(
+    [class*='cryptoInlineIconLg'],
+    [class*='amountCryptoIconLg'],
+    [class*='appIconLg']
+  ) {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-lg);
+  height: var(--icon-lg);
 }
 
-a[class*='download'],
-button[class*='primaryAction']:not([class*='homePrimaryAction']):not(:disabled) {
-  background-color: var(--material-brand-primary);
-  color: var(--text-same-white-primary);
+.app-preview :is(.list-field-general-structure, .list-field-amount)
+  :is(
+    [class*='cryptoInlineIconXl'],
+    [class*='cryptoInlineIconLg'],
+    [class*='amountCryptoIconXl'],
+    [class*='amountCryptoIconLg'],
+    [class*='appIconXl'],
+    [class*='appIconLg']
+  )
+  > :is([role='img'], .eds-crypto) {
+  width: 100%;
+  height: 100%;
 }
 
-a[class*='download']:hover,
-button[class*='primaryAction']:not([class*='homePrimaryAction']):hover:not(:disabled) {
-  background-color: color-mix(in srgb, var(--material-brand-primary) 80%, transparent);
-  color: var(--text-same-white-primary);
-  border-color: transparent;
-  box-shadow: none;
+/* teleport 到 .app-preview 的 AnchoredTooltip 浮层（多签邀请、详情引导等） */
+.app-preview > [id^='eds-tooltip-v-'] {
+  z-index: 1100;
 }
 
-a[class*='download']:active,
-button[class*='primaryAction']:not([class*='homePrimaryAction']):active:not(:disabled) {
-  background-color: var(--material-brand-primary);
-  color: color-mix(in srgb, var(--text-same-white-primary) 60%, transparent);
-  border-color: transparent;
-  box-shadow: none;
+/*
+ * 全局 EgEndFeedbackCard（AppEndFeedbackHost）· 与 app-popup-overlay-root 同级，铺满预览框。
+ * 组件用法与 showcase 一致：<EgEndFeedbackCard :text="…" />；禁覆盖 .eds-end-feedback-card。
+ */
+.app-preview > .eds-tooltip-panel > .app-end-feedback-host,
+.app-preview > .eds-tooltip-panel > [data-app-end-feedback-host] {
+  position: absolute;
+  inset: 0;
+  z-index: 1110;
+  flex: none;
+  width: auto;
+  height: auto;
+  max-height: none;
+  border-radius: inherit;
+  overflow: visible;
+  pointer-events: none;
 }
 
-/* 独立按钮：首页 BubbleButton，与填充/文字按钮无关。 */
-[data-bubble-button] button[class*='homePrimaryAction'],
-[data-bubble-button] button[class*='homePrimaryAction']:hover:not(:disabled),
-[data-bubble-button] button[class*='homePrimaryAction']:active:not(:disabled) {
-  background-color: transparent !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
-  color: var(--text-same-white-primary) !important;
+/*
+ * Hover / focus Tooltip：仅浮层命中区拦截指针，避免 tooltip 下方误触底层行。
+ * 离场动画 inner 带 floatingInnerPassThrough，:has 不匹配故不拦截。
+ * 多签邀请关闭/离场时须穿透至浮标（1101），见 multiSignInvitationPanel.css。
+ */
+body
+  > [id^='eds-tooltip-v-']
+  > div:first-child:not([class*='floatingInnerPassThrough']):has(
+    > :not([class*='floatingInnerPassThrough'])
+  ),
+.app-preview
+  > [id^='eds-tooltip-v-']:not(:has(.multi-sign-invitation-panel-root))
+  > div:first-child:not([class*='floatingInnerPassThrough']):has(
+    > :not([class*='floatingInnerPassThrough'])
+  ) {
+  pointer-events: auto;
 }
 
-/* 文字按钮：无背景，悬浮 60% 不透明度，点击恢复 100%。 */
-a[class*='textLink'] {
-  background-color: transparent;
-  color: var(--text-brand-primary);
-  transition:
-    opacity var(--site-hover-duration) var(--site-hover-easing),
-    color var(--site-hover-duration) var(--site-hover-easing),
-    background-color var(--site-hover-duration) var(--site-hover-easing),
-    box-shadow var(--site-hover-duration) var(--site-hover-easing);
+.app-popup-overlay-root > .app-popup-overlay-host > * {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
-a[class*='textLink']:hover {
-  opacity: 0.6;
-  background-color: transparent;
-  color: var(--text-brand-primary);
-  box-shadow: none;
+.app-popup-overlay-root > .app-popup-overlay-host .eds-popup {
+  pointer-events: auto;
 }
 
-a[class*='textLink']:active {
-  opacity: 1;
-  background-color: transparent;
-  box-shadow: none;
+/* 批量签名进度 host：收起为浮标时仅穿透，弹窗打开时由内部 EgPopup 接管点击 */
+.app-popup-overlay-host > .signing-batch-global-progress-host {
+  pointer-events: none;
 }
 
-::selection {
-  background: color-mix(in srgb, var(--material-brand-primary) 28%, transparent);
-}
-
-html.is-scrolling [data-animation-region] *,
-html.is-scrolling [data-animation-region] *::before,
-html.is-scrolling [data-animation-region] *::after {
-  animation-play-state: paused !important;
-}
-
-[data-reveal] {
-  opacity: 1;
-  transform: translateY(var(--reveal-initial-offset));
-  transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-[data-reveal].reveal-from-top {
-  transform: translateY(calc(var(--reveal-initial-offset) * -1));
-}
-
-[data-reveal].reveal-repeat {
-  transform: translateY(var(--reveal-offset));
-}
-
-[data-reveal].reveal-repeat.reveal-from-top {
-  transform: translateY(calc(var(--reveal-offset) * -1));
-}
-
-[data-reveal].reveal-repeat.reveal-from-top.is-visible,
-[data-reveal].reveal-repeat.is-visible,
-[data-reveal].reveal-from-top.is-visible,
-[data-reveal].is-visible {
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  :where(
-    a,
+/*
+ * 可点击态：默认箭头指针，不用手型（对齐 EDS EgButton / motion-ease.is-paint）。
+ * 含 .app-preview 与 teleport 到 body 的业务浮层（批处理 Flotation、Tooltip Menu 等）。
+ */
+:is(
+  .app-preview,
+  body [id^='eds-tooltip-v-']:not(:has([data-shell-debug-ui], [data-dev-inspect-panel])),
+  body .eds-flotation-menu:not(:has([data-shell-debug-ui], [data-dev-inspect-panel])),
+  body .eds-popover.desktopTokens:not(:has([data-shell-debug-ui], [data-dev-inspect-panel]))
+)
+  :is(
     button,
-    input:not([class*='_input_']):not([class*='__input']),
-    select,
-    textarea:not([class*='_input_']):not([class*='__input']),
-    summary,
     [role='button'],
-    [role='link'],
-    [role='tab']
-  ) {
-    transition-duration: 1ms !important;
-  }
+    [role='radio'],
+    [role='tab'],
+    a[href],
+    .motion-ease.is-paint,
+    .motion-ease.is-enter-only
+  ):not(:disabled):not([aria-disabled='true']) {
+  cursor: default;
+}
 
-  [data-reveal],
-  [data-reveal].reveal-from-top,
-  [data-reveal].reveal-repeat,
-  [data-reveal].reveal-repeat.reveal-from-top {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+/* ── EgContainer ── */
+.app-shell-container,
+.app-shell-container.eds-container,
+.app-shell-container .eds-container,
+.app-shell-container .content {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+/* ── EgLayout（与 Showcase LayoutPreview 一致） ── */
+.app-shell-container .eds-layout {
+  flex: 1 1 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.app-shell-container .eds-layout > div:has(> .eds-nav-bar-shell) {
+  flex-shrink: 0;
+  align-self: stretch;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.app-shell-container .eds-layout .eds-nav-bar-shell {
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  align-self: stretch;
+}
+
+.app-shell-container .eds-layout .eds-nav-bar {
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+}
+
+/* Layout #moduleMenu 槽位（含 .app-shell-module-menu 中间层）须拉满列高。 */
+.app-shell-container .eds-layout > div:has(.eds-module-menu) {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-self: stretch;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+  --box-menu: var(--udun-module-menu-bg);
+}
+
+.app-shell-container .eds-layout .app-shell-module-menu {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-self: stretch;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.app-shell-container .eds-layout .app-shell-module-menu > .eds-module-menu {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  --box-menu: var(--udun-module-menu-bg);
+  background: var(--udun-module-menu-bg);
+}
+
+.app-shell-container .eds-layout .eds-module-menu {
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+  --box-menu: var(--udun-module-menu-bg);
+  background: var(--udun-module-menu-bg);
+}
+
+/* UDun 二级模块菜单项最小行高（业务约定 · --scale-10）。 */
+.app-shell-container .eds-layout .eds-module-menu .eds-module-menu-item {
+  min-height: var(--scale-10);
+  box-sizing: border-box;
+}
+
+/*
+ * Windows 预览壳（Wnd. → Windows）：模块菜单列沿用 UDun 二级菜单底色。
+ */
+#app
+  > .app-preview[data-shell-debug-windows-chrome='true']
+  .app-shell-container
+  .eds-layout:not(.eds-layout-chrome-overlay)
+  > div:has(.eds-module-menu) {
+  background: var(--udun-module-menu-bg);
+}
+
+#app
+  > .app-preview[data-shell-debug-windows-chrome='true']
+  .app-shell-container
+  .eds-layout:not(.eds-layout-chrome-overlay)
+  > div:has(.eds-module-menu)
+  .eds-module-menu {
+  background: var(--udun-module-menu-bg);
+}
+
+/* ModuleMenuTitle 固定栏：仍走 frosted token，底色来自已覆盖的 --box-menu。 */
+#app
+  > .app-preview[data-shell-debug-windows-chrome='true']
+  .app-shell-container
+  .eds-layout:not(.eds-layout-chrome-overlay)
+  > div:has(.eds-module-menu)
+  .eds-frosted-menu-chrome {
+  background: color-mix(in display-p3, var(--box-menu) 88%, transparent);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.app-shell-container .eds-layout .main {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.app-shell-container .eds-layout .scrollPanel {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.app-shell-container .eds-layout .body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+/* 数据表：单元格内未溢出时关掉 EDS 误挂的 overflow hover / tooltip。 */
+.eds-data-grid [data-app-overflow-idle],
+.eds-data-list [data-app-overflow-idle] {
+  pointer-events: none;
 }
