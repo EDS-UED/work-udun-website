@@ -233,5 +233,4 @@ export type AmlQueryProviderId = (typeof AML_QUERY_PROVIDER_OPTIONS)[number]['id
 
 export const AML_QUERY_FEE_DISPLAY = '1 USD';
 
-/** AML 手动查询 / 自动规则创建：Chainalysis 服务商选项暂隐藏（历史记录与详情仍保留）。 */
-export const AML_CHAINALYSIS_SERVICE_PROVIDER_UI_VISIBLE = false;
+export { AML_CHAINALYSIS_SERVICE_PROVIDER_UI_VISIBLE } from './riskControlAmlChainalysisUiVisibility';

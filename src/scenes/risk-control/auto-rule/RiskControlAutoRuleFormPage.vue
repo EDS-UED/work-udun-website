@@ -115,8 +115,7 @@ const isChainalysisServiceProvider = computed(
 );
 
 const showChainalysisServiceProviderCard = computed(
-  () => AML_CHAINALYSIS_SERVICE_PROVIDER_UI_VISIBLE
-    || (props.mode === 'edit' && localDraft.value.serviceProvider === SERVICE_PROVIDER_CHAINALYSIS),
+  () => AML_CHAINALYSIS_SERVICE_PROVIDER_UI_VISIBLE,
 );
 
 const chainalysisRiskLevelTriggerLabel = computed(() => {

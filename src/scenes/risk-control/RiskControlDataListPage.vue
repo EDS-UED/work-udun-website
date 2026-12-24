@@ -34,6 +34,7 @@ import RiskControlAutoRuleFormPage from './auto-rule/RiskControlAutoRuleFormPage
 import { riskControlAutoRulePageStackKey } from './auto-rule/riskControlAutoRulePageStackContext';
 import { useRiskControlAutoRuleFlow } from './auto-rule/useRiskControlAutoRuleFlow';
 import { riskControlAutoRuleRowsRef } from './auto-rule/riskControlAutoRuleStore';
+import { buildRiskControlAutoRuleListRows } from './riskControlAutoRuleListRows';
 import { buildRiskControlRecordRows } from './riskControlRecordData';
 import { buildRiskControlAmlQueryListRows } from './riskControlAmlQueryListRows';
 import { riskControlAmlQueryRecordPatchesRef } from './riskControlAmlQueryRecordStore';
@@ -244,6 +245,9 @@ function buildRows(menuItem: string, count: number) {
   void riskControlAmlQueryRecordPatchesRef.value;
   if (isRiskControlAmlMenuItem(menuItem)) {
     return buildRiskControlAmlQueryListRows(count);
+  }
+  if (isRiskControlAutoRulesMenuItem(menuItem)) {
+    return buildRiskControlAutoRuleListRows(count);
   }
   return buildRiskControlRecordRows(menuItem, count);
 }

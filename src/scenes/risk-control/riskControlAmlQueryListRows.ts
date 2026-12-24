@@ -7,6 +7,7 @@ import {
   mergeAmlQueryRecordPatch,
   riskControlAmlQueryRecordPatchesRef,
 } from './riskControlAmlQueryRecordStore';
+import { filterPaymentEngineRowsHidingAmlChainalysis } from './riskControlAmlChainalysisUiVisibility';
 import { buildRiskControlRecordRows } from './riskControlRecordData';
 
 export function buildRiskControlAmlQueryListRows(
@@ -15,7 +16,8 @@ export function buildRiskControlAmlQueryListRows(
   void amlManualQueryPublishedRowsRevision.value;
   void riskControlAmlQueryRecordPatchesRef.value;
   const seedRows = buildRiskControlRecordRows('AML', rowCount);
-  return mergeAmlManualQueryPublishedRows(seedRows).map(mergeAmlQueryRecordPatch);
+  const merged = mergeAmlManualQueryPublishedRows(seedRows).map(mergeAmlQueryRecordPatch);
+  return filterPaymentEngineRowsHidingAmlChainalysis(merged);
 }
 
 export function resolveRiskControlAmlQueryListRowById(

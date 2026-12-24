@@ -28,7 +28,9 @@ import {
 } from './paymentEngineOrderRecordDetailData';
 import { enrichRiskControlAutoRuleRecordForDetail } from '@/scenes/risk-control/riskControlAutoRuleDetailData';
 import { enrichRiskControlLogRecordForDetail } from '@/scenes/risk-control/riskControlLogDetailData';
+import { shouldShowAmlRecordWithServiceProvider } from '@/scenes/risk-control/riskControlAmlChainalysisUiVisibility';
 import {
+  isRiskControlAmlMenuItem,
   isRiskControlAutoRulesMenuItem,
   isRiskControlLogsMenuItem,
 } from '@/scenes/risk-control/riskControlMenuData';
@@ -106,6 +108,19 @@ export function usePaymentEngineDetailFlow() {
     menuItem: string,
     activeTab = 0,
   ) {
+    if (
+      isRiskControlAmlMenuItem(menuItem)
+      && !shouldShowAmlRecordWithServiceProvider(row.amlServiceProvider)
+    ) {
+      return;
+    }
+    if (
+      isRiskControlAutoRulesMenuItem(menuItem)
+      && !shouldShowAmlRecordWithServiceProvider(row.autoRuleServiceProvider)
+    ) {
+      return;
+    }
+
     if (isPaymentBulkTransferRecordMenuItem(menuItem)) {
       openBulkTransferDetailForRow(row, menuItem);
       return;

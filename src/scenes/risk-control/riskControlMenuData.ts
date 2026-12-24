@@ -1,3 +1,5 @@
+import type { PaymentEngineRecordRow } from '@/scenes/payment-engine/paymentEngineRecordConfigs';
+import { shouldShowAmlRecordWithServiceProvider } from './riskControlAmlChainalysisUiVisibility';
 import { riskControlLogRowHasActionButton } from './riskControlLogRowHasActionButton';
 
 export const RISK_CONTROL_DATA_LIST_MENU_ITEMS = [
@@ -81,10 +83,15 @@ export function isRiskControlBlacklistMenuItem(menuItem: string): boolean {
 /** 风控列表 · 整行点击是否打开详情（与 Action 列按钮可见性对齐）。 */
 export function shouldOpenRiskControlDetailOnRowClick(
   menuItem: string,
-  row: { logTypeKey?: string; logActionKey?: string },
+  row: PaymentEngineRecordRow | { logTypeKey?: string; logActionKey?: string },
 ): boolean {
-  if (isRiskControlAmlMenuItem(menuItem) || isRiskControlAutoRulesMenuItem(menuItem)) {
-    return true;
+  if (isRiskControlAmlMenuItem(menuItem)) {
+    const amlRow = row as PaymentEngineRecordRow;
+    return shouldShowAmlRecordWithServiceProvider(amlRow.amlServiceProvider);
+  }
+  if (isRiskControlAutoRulesMenuItem(menuItem)) {
+    const autoRuleRow = row as PaymentEngineRecordRow;
+    return shouldShowAmlRecordWithServiceProvider(autoRuleRow.autoRuleServiceProvider);
   }
   if (isRiskControlLogsMenuItem(menuItem)) {
     return riskControlLogRowHasActionButton(row);

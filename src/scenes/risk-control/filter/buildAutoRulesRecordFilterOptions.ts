@@ -1,7 +1,7 @@
 import type { EgFilterFieldDropdownOption } from '@eds/desktop-components';
 import { compareDataListFilterCurrencyLabels } from '@/scenes/shared/dataListFilterOptionUtils';
 import { resolveDataListFilterOptionId } from '@/scenes/shared/dataListFilterOptionUtils';
-import { buildRiskControlRecordRows } from '@/scenes/risk-control/riskControlRecordData';
+import { buildRiskControlAutoRuleListRows } from '@/scenes/risk-control/riskControlAutoRuleListRows';
 import {
   AUTO_RULES_RECORD_DIRECTION_KEYS,
   AUTO_RULES_RECORD_PROVIDER_KEYS,
@@ -41,7 +41,7 @@ export function buildAutoRulesRecordStatusFilterOptions(
 export function buildAutoRulesRecordProviderFilterOptions(
   rowCount: number,
 ): EgFilterFieldDropdownOption[] {
-  const rows = buildRiskControlRecordRows('Auto Rules', rowCount);
+  const rows = buildRiskControlAutoRuleListRows(rowCount);
   const seen = new Set<string>();
   const options: EgFilterFieldDropdownOption[] = [];
 
@@ -69,7 +69,7 @@ export function buildAutoRulesRecordProviderFilterOptions(
 export function buildAutoRulesRecordWaasProjectFilterOptions(
   rowCount: number,
 ): EgFilterFieldDropdownOption[] {
-  const rows = buildRiskControlRecordRows('Auto Rules', rowCount);
+  const rows = buildRiskControlAutoRuleListRows(rowCount);
   const seen = new Set<string>();
   const options: EgFilterFieldDropdownOption[] = [];
 
