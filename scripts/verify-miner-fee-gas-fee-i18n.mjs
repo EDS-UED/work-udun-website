@@ -18,6 +18,7 @@ const UI_ZH = join(ROOT, 'src/i18n/uiTextZhCN.ts');
  */
 const BUSINESS_ZH_AHEAD_OF_SHOWCASE = {
   'Miner fee evm payment balance insufficient text': 'Gas 账户余额不足，请',
+  'Miner fee tron provider note': '由 UDun 提供交易所需资源，费用将从团队账户扣除。',
 };
 
 /** 批签 stub / TON 等：Showcase 未列但四网 Popover 会用到。 */
